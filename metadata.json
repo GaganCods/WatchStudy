@@ -1,0 +1,6 @@
+{
+  "name": "LearnStudy",
+  "description": "An API-free YouTube Study Platform for distraction-free learning with progress tracking, notes, and bookmarks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

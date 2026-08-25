@@ -150,9 +150,6 @@ export const PageNavigationDirectory: React.FC<PageNavigationDirectoryProps> = (
                             </span>
                           )}
                         </div>
-                        <span className="text-[11px] font-mono text-slate-400 dark:text-zinc-500">
-                          ?tab={page.tabParam}
-                        </span>
                       </div>
                     </div>
 
@@ -272,10 +269,7 @@ export const PageNavigationDirectory: React.FC<PageNavigationDirectoryProps> = (
                         </h3>
                       </div>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
-                          ?tab={page.tabParam}
-                        </span>
-                        <span className="text-[10px] text-slate-400 dark:text-zinc-500 font-medium">
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">
                           {page.category}
                         </span>
                       </div>

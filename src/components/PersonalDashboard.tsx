@@ -1,14 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { 
-  Sparkles, Flame, AlarmClock, BookOpen,
-  TrendingUp, Plus, FileText, Timer, ArrowUpRight,
-  FilePlus, Layers, Target, ChevronRight, Calendar, Clock, Folder, Play,
-  Compass, Copy, Check, ExternalLink, Brain, History, Heart, Settings, User, Send
+  Sparkles, Flame, Plus, FilePlus, Layers, Target, ChevronRight, Calendar, Clock, Folder, Play, Send
 } from "lucide-react";
 import { Storage } from "../utils/storage";
-import { ActiveTab, StudySettings, PlaylistInfo, SingleVideoInfo } from "../types";
+import { ActiveTab, StudySettings } from "../types";
 import { UserAvatar } from "./UserAvatar";
-import { APP_PAGES, copyPageLink } from "../utils/pageRegistry";
 
 interface PersonalDashboardProps {
   setActiveTab?: (tab: ActiveTab) => void;
@@ -29,7 +25,6 @@ export const PersonalDashboard: React.FC<PersonalDashboardProps> = ({
   const [playlists, setPlaylists] = useState(() => Storage.getPlaylists());
   const [singleVideos, setSingleVideos] = useState(() => Storage.getSingleVideos());
   const [currentSettings, setCurrentSettings] = useState<StudySettings>(() => settings || Storage.getSettings());
-  const [copiedPageId, setCopiedPageId] = useState<string | null>(null);
 
   useEffect(() => {
     if (settings) {
@@ -261,9 +256,6 @@ export const PersonalDashboard: React.FC<PersonalDashboardProps> = ({
             <FilePlus className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 block tracking-wide uppercase">
-              Lecture & Course Import
-            </span>
             <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
               Import Lectures
             </h2>
@@ -303,26 +295,26 @@ export const PersonalDashboard: React.FC<PersonalDashboardProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
           {/* Card 1: Focus Hours */}
           <div 
             onClick={() => setActiveTab?.("stats")}
-            className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/95 dark:bg-[#13141c]/95 border border-slate-200/90 dark:border-white/[0.08] shadow-[0_2px_14px_-2px_rgba(0,0,0,0.04)] dark:shadow-none hover:shadow-md hover:border-blue-500/40 dark:hover:border-blue-500/40 flex flex-col justify-between min-h-[145px] sm:min-h-[155px] min-w-0 transition-all duration-200 group cursor-pointer"
+            className="p-2.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/95 dark:bg-[#13141c]/95 border border-slate-200/90 dark:border-white/[0.08] shadow-[0_2px_14px_-2px_rgba(0,0,0,0.04)] dark:shadow-none hover:shadow-md hover:border-blue-500/40 dark:hover:border-blue-500/40 flex flex-col justify-between min-h-[125px] sm:min-h-[155px] min-w-0 transition-all duration-200 group cursor-pointer"
           >
             <div className="flex items-center justify-between gap-1">
-              <span className="text-xs sm:text-sm font-bold text-slate-700 dark:text-zinc-200 truncate">Focus Hours</span>
-              <div className="p-1.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0 group-hover:scale-110 transition-transform duration-200">
-                <Clock className="w-4 h-4" />
+              <span className="text-[10px] sm:text-sm font-bold text-slate-700 dark:text-zinc-200 truncate">Focus Hours</span>
+              <div className="p-1 sm:p-1.5 rounded-lg sm:rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0 group-hover:scale-110 transition-transform duration-200">
+                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
             </div>
 
-            <div className="my-2">
-              <div className="flex items-baseline gap-1.5 truncate">
-                <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">{todayHours}h</span>
-                <span className="text-xs text-blue-600 dark:text-blue-400 font-bold">/ {targetGoalHours}h goal</span>
+            <div className="my-1 sm:my-2">
+              <div className="flex items-baseline gap-0.5 sm:gap-1.5 truncate">
+                <span className="text-base sm:text-2xl font-black text-slate-900 dark:text-white">{todayHours}h</span>
+                <span className="text-[9px] sm:text-xs text-blue-600 dark:text-blue-400 font-bold truncate">/ {targetGoalHours}h</span>
               </div>
 
-              <div className="w-full bg-slate-100 dark:bg-zinc-800/80 h-2 rounded-full overflow-hidden mt-2">
+              <div className="w-full bg-slate-100 dark:bg-zinc-800/80 h-1.5 sm:h-2 rounded-full overflow-hidden mt-1 sm:mt-2">
                 <div 
                   className="bg-gradient-to-r from-blue-600 to-cyan-500 h-full rounded-full transition-all duration-500" 
                   style={{ width: `${todayProgressPercent}%` }}
@@ -330,31 +322,34 @@ export const PersonalDashboard: React.FC<PersonalDashboardProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[10px] sm:text-xs text-slate-500 dark:text-zinc-400 font-semibold pt-1">
-              <span className="font-bold text-slate-700 dark:text-zinc-200">{todayProgressPercent}% done</span>
-              <span className="text-blue-600 dark:text-blue-400 font-medium">{totalHours}h all-time</span>
+            <div className="flex items-center justify-between text-[8px] sm:text-xs text-slate-500 dark:text-zinc-400 font-semibold pt-0.5 sm:pt-1">
+              <span className="font-bold text-slate-700 dark:text-zinc-200 flex items-center gap-0.5">
+                <span>{todayProgressPercent}%</span>
+                <span className="text-[8px] sm:text-[10px] font-semibold text-slate-400 dark:text-zinc-500 uppercase tracking-tight">done</span>
+              </span>
+              <span className="text-blue-600 dark:text-blue-400 font-medium text-[8px] sm:text-[11px] truncate">{totalHours}h all</span>
             </div>
           </div>
 
           {/* Card 2: Tasks */}
           <div 
             onClick={() => setActiveTab?.("planner")}
-            className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/95 dark:bg-[#13141c]/95 border border-slate-200/90 dark:border-white/[0.08] shadow-[0_2px_14px_-2px_rgba(0,0,0,0.04)] dark:shadow-none hover:shadow-md hover:border-purple-500/40 dark:hover:border-purple-500/40 flex flex-col justify-between min-h-[145px] sm:min-h-[155px] min-w-0 transition-all duration-200 group cursor-pointer"
+            className="p-2.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/95 dark:bg-[#13141c]/95 border border-slate-200/90 dark:border-white/[0.08] shadow-[0_2px_14px_-2px_rgba(0,0,0,0.04)] dark:shadow-none hover:shadow-md hover:border-purple-500/40 dark:hover:border-purple-500/40 flex flex-col justify-between min-h-[125px] sm:min-h-[155px] min-w-0 transition-all duration-200 group cursor-pointer"
           >
             <div className="flex items-center justify-between gap-1">
-              <span className="text-xs sm:text-sm font-bold text-slate-700 dark:text-zinc-200 truncate">Tasks Completed</span>
-              <div className="p-1.5 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 shrink-0 group-hover:scale-110 transition-transform duration-200">
-                <Calendar className="w-4 h-4" />
+              <span className="text-[10px] sm:text-sm font-bold text-slate-700 dark:text-zinc-200 truncate">Tasks</span>
+              <div className="p-1 sm:p-1.5 rounded-lg sm:rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 shrink-0 group-hover:scale-110 transition-transform duration-200">
+                <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
             </div>
 
-            <div className="my-2">
-              <div className="flex items-baseline gap-1.5 truncate">
-                <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">{completedPlans}</span>
-                <span className="text-xs text-slate-500 dark:text-zinc-400 font-bold">/ {totalPlans} planned</span>
+            <div className="my-1 sm:my-2">
+              <div className="flex items-baseline gap-0.5 sm:gap-1.5 truncate">
+                <span className="text-base sm:text-2xl font-black text-slate-900 dark:text-white">{completedPlans}</span>
+                <span className="text-[9px] sm:text-xs text-slate-500 dark:text-zinc-400 font-bold truncate">/ {totalPlans}</span>
               </div>
 
-              <div className="w-full bg-slate-100 dark:bg-zinc-800/80 h-2 rounded-full overflow-hidden mt-2">
+              <div className="w-full bg-slate-100 dark:bg-zinc-800/80 h-1.5 sm:h-2 rounded-full overflow-hidden mt-1 sm:mt-2">
                 <div 
                   className="bg-gradient-to-r from-purple-600 to-pink-500 h-full rounded-full transition-all duration-500" 
                   style={{ width: `${taskPercent}%` }}
@@ -362,11 +357,12 @@ export const PersonalDashboard: React.FC<PersonalDashboardProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[10px] sm:text-xs pt-1">
-              <span className="text-purple-600 dark:text-purple-400 font-bold">
-                {taskPercent}% completed
+            <div className="flex items-center justify-between text-[8px] sm:text-xs pt-0.5 sm:pt-1">
+              <span className="text-purple-600 dark:text-purple-400 font-bold flex items-center gap-0.5">
+                <span>{taskPercent}%</span>
+                <span className="text-[8px] sm:text-[10px] font-semibold text-purple-500/80 dark:text-purple-300/80 uppercase tracking-tight">done</span>
               </span>
-              <span className="text-slate-400 dark:text-zinc-500 text-[10px]">
+              <span className="text-slate-400 dark:text-zinc-500 text-[8px] sm:text-[11px] truncate">
                 {totalPlans - completedPlans} left
               </span>
             </div>
@@ -375,29 +371,29 @@ export const PersonalDashboard: React.FC<PersonalDashboardProps> = ({
           {/* Card 3: Study Streak */}
           <div 
             onClick={() => setActiveTab?.("stats")}
-            className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/95 dark:bg-[#13141c]/95 border border-slate-200/90 dark:border-white/[0.08] shadow-[0_2px_14px_-2px_rgba(0,0,0,0.04)] dark:shadow-none hover:shadow-md hover:border-amber-500/40 dark:hover:border-amber-500/40 flex flex-col justify-between min-h-[145px] sm:min-h-[155px] min-w-0 transition-all duration-200 group cursor-pointer"
+            className="p-2.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/95 dark:bg-[#13141c]/95 border border-slate-200/90 dark:border-white/[0.08] shadow-[0_2px_14px_-2px_rgba(0,0,0,0.04)] dark:shadow-none hover:shadow-md hover:border-amber-500/40 dark:hover:border-amber-500/40 flex flex-col justify-between min-h-[125px] sm:min-h-[155px] min-w-0 transition-all duration-200 group cursor-pointer"
           >
             <div className="flex items-center justify-between gap-1">
-              <span className="text-xs sm:text-sm font-bold text-slate-700 dark:text-zinc-200 truncate">Study Streak</span>
-              <div className="p-1.5 rounded-xl bg-amber-500/10 text-amber-500 shrink-0 group-hover:scale-110 transition-transform duration-200">
-                <Flame className="w-4 h-4 fill-amber-500" />
+              <span className="text-[10px] sm:text-sm font-bold text-slate-700 dark:text-zinc-200 truncate">Streak</span>
+              <div className="p-1 sm:p-1.5 rounded-lg sm:rounded-xl bg-amber-500/10 text-amber-500 shrink-0 group-hover:scale-110 transition-transform duration-200">
+                <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-500" />
               </div>
             </div>
 
-            <div className="my-2">
-              <div className="flex items-center justify-between text-[9px] sm:text-[10px] font-bold text-slate-400 dark:text-zinc-500 px-1 mb-1.5">
+            <div className="my-1 sm:my-2">
+              <div className="flex items-center justify-between text-[8px] sm:text-[10px] font-bold text-slate-400 dark:text-zinc-500 px-0.5 sm:px-1 mb-1 sm:mb-1.5">
                 {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
                   <span key={i}>{d}</span>
                 ))}
               </div>
-              <div className="flex items-center justify-between px-1">
+              <div className="flex items-center justify-between px-0.5 sm:px-1">
                 {[0, 1, 2, 3, 4, 5, 6].map((i) => {
                   const isToday = (new Date().getDay() + 6) % 7 === i;
                   const isActive = isToday || i < stats.current;
                   return (
                     <div 
                       key={i}
-                      className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                      className={`w-1.5 h-1.5 sm:w-2.5 sm:h-2.5 rounded-full transition-all duration-300 ${
                         isActive 
                           ? "bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.7)] scale-110" 
                           : "bg-slate-200 dark:bg-zinc-800"
@@ -408,12 +404,12 @@ export const PersonalDashboard: React.FC<PersonalDashboardProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-1">
-              <span className="text-xs sm:text-sm font-black text-amber-500 block leading-tight truncate">
+            <div className="flex items-center justify-between pt-0.5 sm:pt-1">
+              <span className="text-[10px] sm:text-sm font-black text-amber-500 block leading-tight truncate">
                 {stats.current} {stats.current === 1 ? "Day" : "Days"}
               </span>
-              <span className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-tight block truncate">
-                Active Streak
+              <span className="text-[8px] sm:text-[10px] font-bold text-amber-500/80 dark:text-amber-400/80 uppercase tracking-tight block truncate">
+                Active
               </span>
             </div>
           </div>
@@ -544,81 +540,6 @@ export const PersonalDashboard: React.FC<PersonalDashboardProps> = ({
             ))}
           </div>
         )}
-      </div>
-
-      {/* 6. WORKSPACE PAGES & DIRECT LINKS SECTION */}
-      <div>
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <Compass className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            <span className="text-[10px] sm:text-xs font-extrabold text-slate-500 dark:text-zinc-500 uppercase tracking-widest">
-              WORKSPACE PORTALS & DIRECT LINKS
-            </span>
-          </div>
-          <button 
-            onClick={() => setActiveTab?.("search")}
-            className="text-xs font-bold text-blue-600 dark:text-blue-500 hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer flex items-center gap-1"
-          >
-            <span>Search directory</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-          {APP_PAGES.filter(p => p.id !== "home").slice(0, 6).map((page) => {
-            const isCopied = copiedPageId === page.id;
-            return (
-              <div
-                key={page.id}
-                onClick={() => setActiveTab?.(page.id)}
-                className="p-3.5 rounded-2xl bg-white dark:bg-[#111217] border border-slate-200 dark:border-[rgba(255,255,255,0.08)] hover:border-slate-300 dark:hover:border-zinc-700 hover:shadow-xs transition-all cursor-pointer group flex items-center justify-between gap-2.5"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className={`p-2 rounded-xl shrink-0 ${page.accentBg} ${page.accentText}`}>
-                    {page.id === "study" && <Play className="w-4 h-4" />}
-                    {page.id === "library" && <Folder className="w-4 h-4" />}
-                    {page.id === "flashcards" && <Brain className="w-4 h-4" />}
-                    {page.id === "planner" && <Target className="w-4 h-4" />}
-                    {page.id === "calendar" && <Calendar className="w-4 h-4" />}
-                    {page.id === "pomodoro" && <AlarmClock className="w-4 h-4" />}
-                    {page.id === "stats" && <TrendingUp className="w-4 h-4" />}
-                    {page.id === "history" && <History className="w-4 h-4" />}
-                    {page.id === "favorites" && <Heart className="w-4 h-4" />}
-                    {page.id === "settings" && <Settings className="w-4 h-4" />}
-                    {page.id === "developer" && <User className="w-4 h-4" />}
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="text-xs font-bold text-slate-800 dark:text-zinc-200 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                      {page.title}
-                    </h4>
-                    <span className="text-[10px] font-mono text-slate-400 dark:text-zinc-500">
-                      ?tab={page.tabParam}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    onClick={async (e) => {
-                      e.stopPropagation();
-                      await copyPageLink(page.id);
-                      setCopiedPageId(page.id);
-                      setTimeout(() => setCopiedPageId(null), 2000);
-                    }}
-                    className={`p-1.5 rounded-lg border text-[10px] font-bold transition-all ${
-                      isCopied
-                        ? "bg-emerald-500 text-white border-emerald-500"
-                        : "bg-slate-50 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 border-slate-200 dark:border-zinc-700 hover:text-slate-900 dark:hover:text-white"
-                    }`}
-                    title="Copy direct page link"
-                  >
-                    {isCopied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
       </div>
 
     </div>
